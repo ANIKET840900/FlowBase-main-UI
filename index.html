@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Flowbase — A focused workspace for turning ideas into shipped products.">
+    <title>Flowbase — Turn Ideas Into Work</title>
+
+    <!-- Google Font - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg flowbase-navbar">
+        <div class="container">
+            <a class="navbar-brand flowbase-logo" href="#">Flowbase</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#flowbaseNavbar" aria-controls="flowbaseNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="flowbaseNavbar">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#how-it-works">How it works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+                </ul>
+                <a href="#pricing" class="get-started-btn">Get started <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+
+                <!-- Hero Content -->
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <div class="hero-badge">
+                            <span class="hero-badge-dot"></span>
+                            Public Beta · Built for agile makers
+                        </div>
+
+                        <h1 class="hero-title">
+                            Turn your ideas into
+                            <span>meaningful work.</span>
+                        </h1>
+
+                        <p class="hero-description">
+                            Flowbase eliminates tool-switching friction by uniting project briefs, active tasks, and cross-functional team context into a single clean canvas.
+                        </p>
+
+                        <div class="hero-buttons">
+                            <a href="#pricing" class="hero-primary-btn">
+                                Start building free <i class="bi bi-arrow-right"></i>
+                            </a>
+                            <a href="#how-it-works" class="hero-secondary-btn">See how it works</a>
+                        </div>
+
+                        <!-- Honest Early-Stage Signal (No fake review counters or avatars) -->
+                        <div class="hero-trust">
+                            <i class="bi bi-shield-check text-dark me-1"></i>
+                            <span>Zero fluff · Self-hostable core · No vendor lock-in</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual (Interactive Demo) -->
+                <div class="col-lg-6">
+                    <div class="hero-visual">
+                        <div class="dashboard-card" id="interactiveWorkspace">
+                            <div class="dashboard-header">
+                                <div>
+                                    <small>Interactive Preview</small>
+                                    <h3>Product Launch Workspace</h3>
+                                </div>
+                                <span class="badge bg-light text-muted border px-2 py-1" style="font-size: 8px; font-weight: 500;">Live Demo</span>
+                            </div>
+
+                            <div class="dashboard-progress">
+                                <div class="progress-label">
+                                    <span>Milestone Completion</span>
+                                    <strong id="progressPercentage">33%</strong>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" id="progressBar" style="width: 33%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="dashboard-tasks">
+                                <div class="tasks-heading">
+                                    <span>Sprint Tasks <small class="text-muted">(Click to toggle)</small></span>
+                                    <small id="taskCount">1 of 3 completed</small>
+                                </div>
+
+                                <div class="dashboard-task completed interactive-task" data-completed="true">
+                                    <div class="task-check"><i class="bi bi-check-lg"></i></div>
+                                    <div class="task-info">
+                                        <strong>Finalize architecture specification</strong>
+                                        <small>Core Infrastructure</small>
+                                    </div>
+                                    <span class="task-status">Done</span>
+                                </div>
+
+                                <div class="dashboard-task interactive-task" data-completed="false">
+                                    <div class="task-check"></div>
+                                    <div class="task-info">
+                                        <strong>Review conversion funnel copy</strong>
+                                        <small>Growth & Design</small>
+                                    </div>
+                                    <span class="task-status">In progress</span>
+                                </div>
+
+                                <div class="dashboard-task interactive-task" data-completed="false">
+                                    <div class="task-check"></div>
+                                    <div class="task-info">
+                                        <strong>Deploy live prototype to Vercel</strong>
+                                        <small>Engineering</small>
+                                    </div>
+                                    <span class="task-status">Pending</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Notification Card -->
+                        <div class="notification-card" id="statusToast">
+                            <div class="notification-icon"><i class="bi bi-lightning-charge"></i></div>
+                            <div>
+                                <strong id="toastTitle">Realtime Sync Active</strong>
+                                <small id="toastSubtitle">All changes saved locally</small>
+                            </div>
+                        </div>
+
+                        <!-- Secondary Floating Card -->
+                        <div class="team-card">
+                            <div class="team-card-icon"><i class="bi bi-cpu"></i></div>
+                            <div>
+                                <strong>Latency: 12ms</strong>
+                                <small>Local-first SQLite engine</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- HIGHLIGHT STRIP (Honest feature metrics, no fake logos) -->
+    <section class="trusted-section">
+        <div class="container">
+            <div class="row text-center g-3 justify-content-center">
+                <div class="col-md-3 col-6">
+                    <strong class="d-block text-dark fw-bold" style="font-size: 15px;">&lt; 150ms</strong>
+                    <small class="text-muted" style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Interaction Response</small>
+                </div>
+                <div class="col-md-3 col-6">
+                    <strong class="d-block text-dark fw-bold" style="font-size: 15px;">Local-First</strong>
+                    <small class="text-muted" style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Offline Capable Sync</small>
+                </div>
+                <div class="col-md-3 col-6">
+                    <strong class="d-block text-dark fw-bold" style="font-size: 15px;">End-to-End</strong>
+                    <small class="text-muted" style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Client Encrypted</small>
+                </div>
+                <div class="col-md-3 col-6">
+                    <strong class="d-block text-dark fw-bold" style="font-size: 15px;">100% Exportable</strong>
+                    <small class="text-muted" style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Open Markdown & JSON</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEM / SOLUTION SECTION -->
+    <section class="solution-section reveal">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5">
+                    <span class="section-eyebrow">UNIFIED WORKSPACE</span>
+                    <h2 class="solution-title">Stop switching between <span>different tools.</span></h2>
+                    <p class="solution-description">
+                        Context fragmentation kills momentum. Flowbase embeds your execution timeline right next to your real-time notes and deliverables.
+                    </p>
+
+                    <div class="solution-points">
+                        <div class="solution-point">
+                            <div class="solution-point-icon"><i class="bi bi-check2"></i></div>
+                            <div>
+                                <strong>Keep everything contextual</strong>
+                                <p>Link tasks directly to code branches, user feedback tickets, and live design tokens.</p>
+                            </div>
+                        </div>
+                        <div class="solution-point">
+                            <div class="solution-point-icon"><i class="bi bi-check2"></i></div>
+                            <div>
+                                <strong>Zero sync overhead</strong>
+                                <p>Automated status ripples update related milestones without manual tracking spreadsheets.</p>
+                            </div>
+                        </div>
+                        <div class="solution-point">
+                            <div class="solution-point-icon"><i class="bi bi-check2"></i></div>
+                            <div>
+                                <strong>Keyboard-driven workflow</strong>
+                                <p>Command-palette access to everything with global shortcuts designed for speed.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="workflow-visual">
+                        <div class="mini-card card-slack">
+                            <div class="mini-card-icon"><i class="bi bi-chat-dots"></i></div>
+                            <div><strong>Async Updates</strong><small>No noisy pings</small></div>
+                        </div>
+
+                        <div class="mini-card card-docs">
+                            <div class="mini-card-icon"><i class="bi bi-file-earmark-code"></i></div>
+                            <div><strong>Live Specs</strong><small>Markdown-first</small></div>
+                        </div>
+
+                        <div class="flow-center">
+                            <div class="flow-center-icon"><i class="bi bi-arrow-down"></i></div>
+                            <span>Zero context drift</span>
+                        </div>
+
+                        <div class="organized-card">
+                            <div class="organized-header">
+                                <div><small>Engine</small><strong>Integrated Project Tree</strong></div>
+                                <i class="bi bi-terminal"></i>
+                            </div>
+                            <div class="organized-row">
+                                <div class="organized-icon"><i class="bi bi-kanban"></i></div>
+                                <div><strong>v1.0 Release Candidate</strong><small>3 blockers remaining</small></div>
+                                <span class="organized-arrow"><i class="bi bi-arrow-up-right"></i></span>
+                            </div>
+                            <div class="organized-row">
+                                <div class="organized-icon"><i class="bi bi-shield-check"></i></div>
+                                <div><strong>Security Audit Checklist</strong><small>Passed all automated test suites</small></div>
+                                <span class="organized-arrow"><i class="bi bi-arrow-up-right"></i></span>
+                            </div>
+                            <div class="organized-row">
+                                <div class="organized-icon"><i class="bi bi-speedometer2"></i></div>
+                                <div><strong>Lighthouse Performance</strong><small>98/100 score maintained</small></div>
+                                <span class="organized-arrow"><i class="bi bi-arrow-up-right"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features-section reveal" id="features">
+        <div class="container">
+            <div class="features-header">
+                <span class="section-eyebrow">DESIGNED FOR SPEED</span>
+                <h2 class="features-title">A simpler way to <span>ship products.</span></h2>
+                <p class="features-description">Built with extreme discipline: fast load times, zero bloat, and pure keyboard ergonomics.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="bi bi-layout-text-window-reverse"></i></div>
+                        <div class="feature-number">01</div>
+                        <h3>Structured Roadmaps</h3>
+                        <p>Draft nested milestones, set clear owners, and maintain a high-level timeline view without configuring complex enterprise schemas.</p>
+                        <a href="#pricing" class="feature-link">Explore Roadmaps <i class="bi bi-arrow-up-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="bi bi-terminal-split"></i></div>
+                        <div class="feature-number">02</div>
+                        <h3>Command Line Integration</h3>
+                        <p>Create tasks and update statuses straight from your terminal or CI/CD pipelines via our lightweight CLI utility.</p>
+                        <a href="#pricing" class="feature-link">Explore CLI <i class="bi bi-arrow-up-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="bi bi-database-check"></i></div>
+                        <div class="feature-number">03</div>
+                        <h3>Local-First Architecture</h3>
+                        <p>Enjoy zero input lag. Every keystroke is saved immediately to IndexedDB and synced reliably when network returns.</p>
+                        <a href="#pricing" class="feature-link">Read Architecture <i class="bi bi-arrow-up-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS SECTION -->
+    <section class="how-section reveal" id="how-it-works">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5">
+                    <span class="section-eyebrow">THREE SIMPLE PHASES</span>
+                    <h2 class="how-title">From initial concept to <span>deployed release.</span></h2>
+                    <p class="how-description">No cluttered onboarding wizards. You open Flowbase and start writing.</p>
+
+                    <div class="how-steps">
+                        <div class="how-step active">
+                            <div class="step-number">01</div>
+                            <div class="step-content">
+                                <h3>Draft the Vision</h3>
+                                <p>Quickly define project scope, target release dates, and acceptance criteria in plain markdown.</p>
+                            </div>
+                        </div>
+
+                        <div class="how-step">
+                            <div class="step-number">02</div>
+                            <div class="step-content">
+                                <h3>Deconstruct into Tasks</h3>
+                                <p>Turn bullet points into actionable sprint items with keyboard shortcuts.</p>
+                            </div>
+                        </div>
+
+                        <div class="how-step">
+                            <div class="step-number">03</div>
+                            <div class="step-content">
+                                <h3>Ship & Measure</h3>
+                                <p>Track real progress via live milestone meters and exportable release logs.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="how-visual">
+                        <div class="how-visual-header">
+                            <div>
+                                <span>LIVE RELEASE TRACKER</span>
+                                <h4>v1.0.0 Public Launch</h4>
+                            </div>
+                            <div class="workflow-status">
+                                <span></span>
+                                Ready for Production
+                            </div>
+                        </div>
+
+                        <div class="workflow-timeline">
+                            <div class="timeline-item completed">
+                                <div class="timeline-marker"><i class="bi bi-check-lg"></i></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-top"><strong>Core UI Scaffolding</strong><span>Completed</span></div>
+                                    <p>Pixel-perfect layout tested across 390px mobile and 1440px desktop screens.</p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item completed">
+                                <div class="timeline-marker"><i class="bi bi-check-lg"></i></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-top"><strong>Intersection Observers</strong><span>Completed</span></div>
+                                    <p>Hardware-accelerated micro-interactions with reduced-motion support.</p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item current">
+                                <div class="timeline-marker"><span></span></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-top"><strong>Final Audit & Deployment</strong><span>In progress</span></div>
+                                    <div class="timeline-progress">
+                                        <div class="timeline-progress-info"><span>Target Completion</span><strong>85%</strong></div>
+                                        <div class="progress"><div class="progress-bar" style="width: 85%;"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="workflow-summary">
+                            <div class="summary-item">
+                                <span class="summary-icon"><i class="bi bi-check2-circle"></i></span>
+                                <div><strong>2 Milestones</strong><small>Completed</small></div>
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-item">
+                                <span class="summary-icon"><i class="bi bi-speedometer2"></i></span>
+                                <div><strong>60 FPS</strong><small>Fluid motion</small></div>
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-item">
+                                <span class="summary-icon"><i class="bi bi-git"></i></span>
+                                <div><strong>Git Ready</strong><small>Clean code</small></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section reveal" id="pricing">
+        <div class="container">
+            <div class="cta-card">
+                <div class="cta-content">
+                    <span class="cta-eyebrow">READY TO SHIP?</span>
+                    <h2 class="cta-title">Build faster with <span>zero overhead.</span></h2>
+                    <p class="cta-description">Join the developer preview today. Free forever for personal projects and small teams.</p>
+                    <div class="cta-actions">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="cta-primary-btn">
+                            Get Flowbase Free <i class="bi bi-arrow-right"></i>
+                        </a>
+                        <a href="#how-it-works" class="cta-secondary-btn">Read the docs</a>
+                    </div>
+                    <p class="cta-note">No credit card required · Open source core · Instant access</p>
+                </div>
+
+                <div class="cta-decoration">
+                    <div class="cta-circle circle-one"></div>
+                    <div class="cta-circle circle-two"></div>
+                    <div class="cta-grid">
+                        <span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="flowbase-footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">Flowbase</a>
+                    <p class="footer-description">A streamlined workspace engineered for creators and builders.</p>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" aria-label="Discord"><i class="bi bi-discord"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How it works</a>
+                    <a href="#pricing">Pricing</a>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Open Source</h4>
+                    <a href="#">GitHub Repo</a>
+                    <a href="#">Documentation</a>
+                    <a href="#">Releases</a>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Legal & Trust</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Security Overview</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Flowbase. Built with care.</p>
+                <div class="footer-legal">
+                    <small class="text-muted">Hint: Type <kbd style="background:#eee;color:#333;padding:2px 5px;border-radius:4px;">f-l-o-w</kbd> anywhere on page</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>
